@@ -98,7 +98,7 @@ jobs:
           PATH_PREFIX: /${{ github.event.repository.name }}/
         run: |
           npm run prod
-          find _site -name "*.css" -exec sed -i "s|url('/font/|url('${PATH_PREFIX}font/|g; s|url(\"/font/|url(\"${PATH_PREFIX}font/|g; s|url(/font/|url(${PATH_PREFIX}font/|g" {} +
+          find _site -name "*.css" -exec sed -i -E "s|url\((['\"]?)(\.\./)+font/|url(\1${PATH_PREFIX}font/|g" {} +
 
       - name: Upload built site artifact
         uses: actions/upload-pages-artifact@v3
