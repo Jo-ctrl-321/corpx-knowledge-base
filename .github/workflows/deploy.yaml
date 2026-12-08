@@ -139,6 +139,7 @@ jobs:
           SITE_URL="${PAGE_URL:-https://${REPO_OWNER}.github.io/${REPO_NAME}/}"
 
           gh issue create \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "${TODAY} - Deployment: ${STATUS}" \
             --body "URL: ${SITE_URL}"
 
