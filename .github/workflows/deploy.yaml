@@ -96,7 +96,9 @@ jobs:
         env:
           NODE_ENV: production
           PATH_PREFIX: /${{ github.event.repository.name }}/
-        run: npm run prod
+        run: |
+          npm run prod
+          sed -i "s|url('/font/|url('${PATH_PREFIX}font/|g; s|url(\"/font/|url(\"${PATH_PREFIX}font/|g; s|url(/font/|url(${PATH_PREFIX}font/|g" _site/css/main.css
 
       - name: Upload built site artifact
         uses: actions/upload-pages-artifact@v3
